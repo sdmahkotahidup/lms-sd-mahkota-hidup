@@ -851,6 +851,16 @@ body:has(#dashboard:not(.hidden)) > header {
     <button onclick="tutup()">Kembali</button>
 
 </section>
+        <!-- HALAMAN KUIS -->
+<section id="kuis" class="detail">
+    <h2>❓ Kuis Pembelajaran</h2>
+
+    <div id="daftarKuis">
+        Memuat soal kuis...
+    </div>
+
+    <button type="button" onclick="tutup()">Kembali</button>
+</section>
     <section id="nilai" class="detail">
         <h2>📊 Nilai Siswa</h2>
         <p>Fitur nilai akan dihubungkan pada tahap berikutnya.</p>
@@ -1191,8 +1201,8 @@ async function tampilkanDashboard(user){
     document.getElementById('halamanLogin')
         .classList.add('hidden');
 
-    document.getElementById('dashboardHome').style.display = 'block';
-        .classList.remove('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('dashboardHome').style.display = 'block';
 
     document.getElementById('judulDashboard')
         .textContent =
@@ -1421,7 +1431,7 @@ function buka(id){
 
  // Sembunyikan isi beranda saja, sidebar tetap terlihat
 document.getElementById('dashboardHome').style.display = 'none';
-        .classList.add('hidden');
+      
 
     // Sembunyikan semua halaman menu
     document.querySelectorAll('.detail').forEach(function(bagian){
@@ -1452,8 +1462,7 @@ function tutup(){
     });
 
     // Tampilkan kembali dashboard
-    document.getElementById('dashboard')
-        .classList.remove('hidden');
+document.getElementById('dashboardHome').style.display = 'block';
 
     window.scrollTo({top:0, behavior:'smooth'});
 }
