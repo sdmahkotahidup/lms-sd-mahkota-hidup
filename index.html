@@ -763,6 +763,18 @@ body:has(#dashboard:not(.hidden)) > header {
             <!-- Menu akan dibuat otomatis berdasarkan akun -->
         </div>
 
+<div style="margin-top:20px; border-top:1px solid #ffffff55; padding-top:15px;">
+    <p>👤 <span id="namaRole">Pengguna</span></p>
+
+    <button type="button" onclick="tutup()">
+        🏠 Beranda
+    </button>
+
+    <button type="button" onclick="logout()">
+        🚪 Keluar
+    </button>
+</div>
+
     </aside>
 
     <!-- KONTEN KANAN -->
@@ -811,7 +823,12 @@ body:has(#dashboard:not(.hidden)) > header {
 
     </div>
 
-</section> <!-- PENUTUP DASHBOARD -->
+</section> 
+     
+    </div>
+</div>
+   
+        <!-- PENUTUP DASHBOARD -->
 
 <!-- HALAMAN TUGAS -->
         <!-- HALAMAN MATERI -->
@@ -1292,62 +1309,106 @@ document.getElementById('formDaftar')
 
 
 // MEMBUAT MENU TAMBAHAN BERDASARKAN ROLE
-function buatMenu(role){
 
+// MEMBUAT MENU BERDASARKAN ROLE
+function buatMenu(role){
     const tempat = document.getElementById('menuPengguna');
+    const sidebar = document.getElementById('menuSidebar');
+
+    if (!tempat || !sidebar) {
+        console.error('Area menu LMS tidak ditemukan.');
+        return;
+    }
 
     tempat.replaceChildren();
+    sidebar.replaceChildren();
 
     let daftar = [];
 
     if(role === 'admin'){
-
         daftar = [
+            ['📚 Materi','materi'],
+            ['📝 Tugas','tugas'],
+            ['❓ Kuis','kuis'],
+            ['📊 Nilai','nilai'],
+            ['📅 Jadwal Pembelajaran','jadwal'],
+            ['📢 Pengumuman','pengumuman'],
             ['📤 Upload Tugas','uploadTugas'],
             ['⚙️ Kelola LMS','kelola'],
             ['👤 Profil','profil']
         ];
-
     }else if(role === 'guru'){
-
         daftar = [
+            ['📚 Materi','materi'],
+            ['📝 Tugas','tugas'],
+            ['❓ Kuis','kuis'],
+            ['📊 Nilai','nilai'],
+            ['📅 Jadwal Pembelajaran','jadwal'],
+            ['📢 Pengumuman','pengumuman'],
             ['📤 Upload Tugas','uploadTugas'],
             ['🤖 Asisten AI Mahkota','asistenAI'],
             ['👤 Profil','profil']
         ];
-
     }else if(role === 'siswa'){
-
         daftar = [
+            ['📚 Materi','materi'],
+            ['📝 Tugas','tugas'],
+            ['❓ Kuis','kuis'],
+            ['📊 Nilai','nilai'],
+            ['📅 Jadwal Pembelajaran','jadwal'],
+            ['📢 Pengumuman','pengumuman'],
             ['📤 Upload Tugas','uploadTugas'],
-            ['🤖 Asisten AI Mahkota','asistenAI'],
             ['👤 Profil','profil']
         ];
-
     }
 
     daftar.forEach(function(item){
 
+        // MENU SIDEBAR KIRI
+        const tombolSidebar = document.createElement('button');
+        tombolSidebar.type = 'button';
+        tombolSidebar.textContent = item[0];
+        tombolSidebar.addEventListener('click',function(){
+            buka(item[1]);
+        });
+        sidebar.appendChild(tombolSidebar);
+
+        // KARTU MENU DASHBOARD
         const kartu = document.createElement('div');
         kartu.className = 'card mh-menu-card';
+
+        if(item[1] === 'materi'){
+            kartu.classList.add('mh-blue');
+        }else if(item[1] === 'tugas'){
+            kartu.classList.add('mh-green');
+        }else if(item[1] === 'nilai'){
+            kartu.classList.add('mh-orange');
+        }else if(item[1] === 'jadwal'){
+            kartu.classList.add('mh-purple');
+        }
 
         const judul = document.createElement('h3');
         judul.textContent = item[0];
 
         const tombol = document.createElement('button');
+        tombol.type = 'button';
         tombol.textContent = 'Buka';
-
         tombol.addEventListener('click',function(){
             buka(item[1]);
         });
 
         kartu.appendChild(judul);
         kartu.appendChild(tombol);
-
         tempat.appendChild(kartu);
-
     });
+}
 
+// MEMBUKA DAN MENUTUP SIDEBAR DI HP
+function toggleSidebar(){
+    const sidebar = document.getElementById('sidebarLMS');
+    if(sidebar){
+        sidebar.classList.toggle('open');
+    }
 }
 
 function buka(id){
