@@ -855,9 +855,20 @@ body:has(#dashboard:not(.hidden)) > header {
 <section id="kuis" class="detail">
     <h2>❓ Kuis Pembelajaran</h2>
 
-    <div id="daftarKuis">
-        Memuat soal kuis...
-    </div>
+   <div id="daftarKuis">
+    Memuat soal kuis...
+</div>
+
+<div id="hasilKuis"></div>
+
+<button
+    type="button"
+    id="tombolKirimKuis"
+    onclick="kirimJawabanKuis()"
+    style="display:none;"
+>
+    Kirim Jawaban
+</button>
 
     <button type="button" onclick="tutup()">Kembali</button>
 </section>
@@ -1619,10 +1630,10 @@ async function muatKuis(){
         'Jumlah soal: ' + data.length +
         '. Fitur pengiriman dan penilaian akan dibuat berikutnya.';
 
-    tempat.appendChild(catatan);
+   tempat.appendChild(catatan);
 
-}
-
+// Tampilkan tombol kirim jawaban
+document.getElementById('tombolKirimKuis').style.display = 'block';
 // MEMUAT PENGUMUMAN
 async function muatPengumuman(){
 
