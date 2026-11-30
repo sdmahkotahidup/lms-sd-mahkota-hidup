@@ -785,7 +785,9 @@ body:has(#dashboard:not(.hidden)) > header {
             onclick="toggleSidebar()">
             ☰ Menu
         </button>
-
+        
+<div id="dashboardHome">
+    
 <div class="mh-hero"></div>
 
 <p id="identitasPengguna">Selamat datang di LMS SD Mahkota Hidup</p>
@@ -820,14 +822,9 @@ body:has(#dashboard:not(.hidden)) > header {
         <p>Selamat datang di portal pembelajaran digital sekolah.</p>
     </div>
 </div>
-
+</div> <!-- PENUTUP dashboardHome -->
     </div>
 
-</section> 
-     
-    </div>
-</div>
-   
         <!-- PENUTUP DASHBOARD -->
 
 <!-- HALAMAN TUGAS -->
@@ -1078,7 +1075,9 @@ body:has(#dashboard:not(.hidden)) > header {
 
     <button onclick="tutup()">Kembali</button>
 </section>
-
+        
+</div> <!-- PENUTUP mh-content -->
+</div> <!-- PENUTUP mh-layout -->
 
 </main>
 
@@ -1192,7 +1191,7 @@ async function tampilkanDashboard(user){
     document.getElementById('halamanLogin')
         .classList.add('hidden');
 
-    document.getElementById('dashboard')
+    document.getElementById('dashboardHome').style.display = 'block';
         .classList.remove('hidden');
 
     document.getElementById('judulDashboard')
@@ -1420,8 +1419,8 @@ function buka(id){
         return;
     }
 
-    // Sembunyikan dashboard
-    document.getElementById('dashboard')
+ // Sembunyikan isi beranda saja, sidebar tetap terlihat
+document.getElementById('dashboardHome').style.display = 'none';
         .classList.add('hidden');
 
     // Sembunyikan semua halaman menu
