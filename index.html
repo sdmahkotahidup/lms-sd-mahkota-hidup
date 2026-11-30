@@ -1099,7 +1099,8 @@ body:has(#dashboard:not(.hidden)) > header {
         
 </div> <!-- PENUTUP mh-content -->
 </div> <!-- PENUTUP mh-layout -->
-
+</section> <!-- PENUTUP DASHBOARD -->
+        
 </main>
 
 <footer>© SD Mahkota Hidup</footer>
@@ -1631,9 +1632,11 @@ async function muatKuis(){
         '. Fitur pengiriman dan penilaian akan dibuat berikutnya.';
 
    tempat.appendChild(catatan);
-
 // Tampilkan tombol kirim jawaban
 document.getElementById('tombolKirimKuis').style.display = 'block';
+
+} // PENUTUP FUNCTION muatKuis
+
 // MEMUAT PENGUMUMAN
 async function muatPengumuman(){
 
