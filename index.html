@@ -750,24 +750,29 @@ body:has(#dashboard:not(.hidden)) > header {
 <!-- DASHBOARD -->
     <section id="dashboard" class="hidden">
 
-<!-- HEADER NAVIGASI LMS -->
-<nav class="mh-nav">
-    <h2>📘 SD MAHKOTA HIDUP</h2>
+<!-- ===== LAYOUT SIDEBAR LMS BARU ===== -->
 
-    <div class="mh-nav-links">
-        <button onclick="tutup()">🏠 Beranda</button>
-        <button onclick="buka('materi')">📚 Materi</button>
-        <button onclick="buka('tugas')">📝 Tugas</button>
-        <button onclick="buka('nilai')">📊 Nilai</button>
-        <button onclick="buka('jadwal')">📅 Jadwal</button>
-        <button onclick="buka('pengumuman')">📢 Pengumuman</button>
-    </div>
+<div class="mh-layout">
 
-    <div>
-        👤 <span id="namaRole">Pengguna</span>
-        <button onclick="logout()">Keluar</button>
-    </div>
-</nav>
+    <!-- SIDEBAR KIRI -->
+    <aside class="mh-sidebar" id="sidebarLMS">
+
+        <h2>📘 MAHKOTA HIDUP</h2>
+
+        <div id="menuSidebar">
+            <!-- Menu akan dibuat otomatis berdasarkan akun -->
+        </div>
+
+    </aside>
+
+    <!-- KONTEN KANAN -->
+    <div class="mh-content">
+
+        <button
+            class="mh-toggle"
+            onclick="toggleSidebar()">
+            ☰ Menu
+        </button>
 
 <div class="mh-hero"></div>
 
