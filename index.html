@@ -1355,7 +1355,6 @@ function buatMenu(role){
             ['📅 Jadwal Pembelajaran','jadwal'],
             ['📢 Pengumuman','pengumuman'],
             ['📤 Upload Tugas','uploadTugas'],
-            ['🤖 Asisten AI Mahkota','asistenAI'],
             ['👤 Profil','profil']
         ];
     }else if(role === 'siswa'){
@@ -1367,6 +1366,7 @@ function buatMenu(role){
             ['📅 Jadwal Pembelajaran','jadwal'],
             ['📢 Pengumuman','pengumuman'],
             ['📤 Upload Tugas','uploadTugas'],
+            ['🤖 Asisten AI Mahkota','asistenAI'],
             ['👤 Profil','profil']
         ];
     }
@@ -1784,8 +1784,8 @@ async function uploadJadwal(){
 
     const {data:uploadData,error:uploadError} = await supabaseClient
         .storage
-       .from('jadwal-pembelajaran')
-        .upload(namaUnik,file);
+.from('jadwal pembelajaran')
+.upload(namaUnik,file);
 
     if(uploadError){
         pesan.textContent = 'Gagal upload: ' + uploadError.message;
@@ -1856,8 +1856,8 @@ async function muatJadwal(){
         tombol.addEventListener('click',async function(){
 
             const {data,error} = await supabaseClient
-                .storage
-           .from('jadwal-pembelajaran')
+           .storage
+.from('jadwal pembelajaran')
 .createSignedUrl(item.lokasi_file,60);
 
             if(error){
