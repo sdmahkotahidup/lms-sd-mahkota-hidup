@@ -1023,7 +1023,22 @@ body:has(#dashboard:not(.hidden)) > header {
         Memuat pengumuman...
     </div>
 
-    <button onclick="tutup()">Kembali</button>
+
+<h3>📢 Pengumuman Terbaru</h3>
+
+<button
+    type="button"
+    onclick="bukaPengumumanTerbaru()"
+    style="width:100%;padding:15px;background:#123b68;color:white;border:0;border-radius:12px;font-size:16px;cursor:pointer;"
+>
+    📢 Klik untuk Melihat Pengumuman
+</button>
+
+<div id="daftarPengumuman" style="display:none;margin-top:15px;">
+    Memuat pengumuman...
+</div>
+
+<button type="button" onclick="tutup()">Kembali</button>
 
 </section>
 
