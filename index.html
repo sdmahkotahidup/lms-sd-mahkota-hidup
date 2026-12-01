@@ -1710,101 +1710,62 @@ document.getElementById('tombolKirimKuis').style.display = 'block';
 } // PENUTUP FUNCTION muatKuis
 
 // MEMUAT PENGUMUMAN
+
+    
 async function muatPengumuman(){
 
     const tempat = document.getElementById('daftarPengumuman');
     const form = document.getElementById('formPengumuman');
 
-    form.classList.toggle(
-        'hidden',
-        !penggunaAktif ||
-        !['admin','guru'].includes(penggunaAktif.role)
-    );
+    if(form){
+        form.classList.toggle(
+            'hidden',
+            !penggunaAktif ||
+            !['admin','guru'].includes(penggunaAktif.role)
+        );
+    }
 
-    tempat.textContent = 'Memuat pengumuman...';
+    tempat.replaceChildren();
 
     const {data,error} = await supabaseClient
         .from('pengumuman')
         .select('*')
-        .order('created_at',{ascending:false});
+        .order('created_at', {ascending:false})
+        .limit(1);
 
     if(error){
         tempat.textContent = 'Gagal memuat: ' + error.message;
         return;
     }
 
-    tempat.replaceChildren();
-
     if(!data || data.length === 0){
         tempat.textContent = 'Belum ada pengumuman.';
         return;
     }
 
-    data.forEach(function(item){
+    const item = data[0];
 
-        const kartu = document.createElement('div');
-        kartu.className = 'item';
+    const kartu = document.createElement('div');
+    kartu.className = 'item';
 
-        const judul = document.createElement('h3');
-        judul.textContent = item.judul;
+    const judul = document.createElement('h3');
+    judul.textContent = item.judul;
 
-        const isi = document.createElement('p');
-        isi.textContent = item.isi;
+    const isi = document.createElement('p');
+    isi.textContent = item.isi;
 
-        const tanggal = document.createElement('small');
-        tanggal.textContent =
-            new Date(item.created_at).toLocaleDateString('id-ID');
-
-        kartu.append(judul,isi,tanggal);
-        tempat.appendChild(kartu);
-
-    });
-
+    kartu.append(judul, isi);
+    tempat.appendChild(kartu);
 }
 
+// FUNGSI MEMBUKA PENGUMUMAN TERBARU
+async function bukaPengumumanTerbaru(){
 
-// MENYIMPAN PENGUMUMAN
-    
-// MEMUAT PENGUMUMAN TERBARU DI DASHBOARD
-async function muatPengumumanDashboard(){
+    const tempat = document.getElementById('daftarPengumuman');
 
-    const tempat = document.getElementById('pengumumanDashboard');
+    tempat.style.display = 'block';
 
-    tempat.textContent = 'Memuat pengumuman...';
-
-    const {data,error} = await supabaseClient
-        .from('pengumuman')
-        .select('judul,isi,created_at')
-        .order('created_at',{ascending:false})
-        .limit(2);
-
-    if(error){
-        tempat.textContent = 'Gagal memuat pengumuman.';
-        return;
-    }
-
-    tempat.replaceChildren();
-
-    if(!data || data.length === 0){
-        tempat.textContent = 'Belum ada pengumuman.';
-        return;
-    }
-
-    data.forEach(function(item){
-
-        const kartu = document.createElement('div');
-        kartu.className = 'item';
-
-        const judul = document.createElement('h3');
-        judul.textContent = item.judul;
-
-        const isi = document.createElement('p');
-        isi.textContent = item.isi;
-                kartu.append(judul,isi);
-        tempat.appendChild(kartu);
-
-    });
-
+    await muatPengumuman();
 }
 
 async function simpanPengumuman(){
