@@ -1461,6 +1461,20 @@ function toggleSidebar(){
 
 function buka(id){
 
+    const role = penggunaAktif?.role;
+
+    // Kelola LMS hanya untuk admin
+    if(id === 'kelola' && role !== 'admin'){
+        alert('Maaf, hanya admin yang boleh mengakses Kelola LMS.');
+        return;
+    }
+
+    // Pendaftaran siswa hanya untuk admin
+    if(id === 'pendaftaran' && role !== 'admin'){
+        alert('Maaf, hanya admin yang boleh mengakses Pendaftaran Siswa.');
+        return;
+    }
+
     const bagian = document.getElementById(id);
 
     if(!bagian){
