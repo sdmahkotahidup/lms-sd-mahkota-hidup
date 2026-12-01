@@ -456,7 +456,17 @@ body:has(#dashboard:not(.hidden)) > header {
 }
 
 .mh-info-panel h2 {
-    .mh-info-panel h3 {
+    color: #123b68;
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #dbeafe;
+    letter-spacing: 0.2px;
+}
+
+.mh-info-panel h3 {
     color: #1e40af;
     font-size: 18px;
     margin-top: 8px;
@@ -468,15 +478,6 @@ body:has(#dashboard:not(.hidden)) > header {
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 10px;
-}
-    color: #123b68;
-    font-size: 21px;
-    font-weight: 700;
-    margin-top: 0;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid #dbeafe;
-    letter-spacing: 0.2px;
 }
 @media(max-width:700px) {
     .mh-info-grid {
@@ -507,8 +508,15 @@ body:has(#dashboard:not(.hidden)) > header {
     box-sizing: border-box;
 }
 
-#dashboard > .card {
-   #dashboard > .card h2 {
+#dashboard .mh-content #dashboardHome > .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 26px;
+    margin-top: 22px;
+    box-shadow: 0 8px 25px rgba(15, 40, 70, 0.07);
+}
+
+#dashboard .mh-content #dashboardHome > .card h2 {
     color: #123b68;
     font-size: 25px;
     font-weight: 700;
@@ -516,18 +524,12 @@ body:has(#dashboard:not(.hidden)) > header {
     letter-spacing: 0.3px;
 }
 
-#dashboard > .card p {
+#dashboard .mh-content #dashboardHome > .card p {
     color: #52657a;
     font-size: 16px;
     line-height: 1.8;
     margin-top: 10px;
     margin-bottom: 22px;
-}
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 26px;
-    margin-top: 22px;
-    box-shadow: 0 8px 25px rgba(15, 40, 70, 0.07);
 }
 
 #dashboard #menuPengguna .card {
