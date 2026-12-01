@@ -1814,7 +1814,8 @@ async function simpanPengumuman(){
         return;
     }
 
-    const {error} = await supabaseClient
+    // Simpan pengumuman baru terlebih dahulu
+    const {error: errorSimpan} = await supabaseClient
         .from('pengumuman')
         .insert({
             judul: judul,
@@ -1822,20 +1823,49 @@ async function simpanPengumuman(){
             dibuat_oleh: penggunaAktif.nama
         });
 
-    if(error){
-        pesan.textContent = 'Gagal menyimpan: ' + error.message;
+    if(errorSimpan){
+        pesan.textContent = 'Gagal menyimpan: ' + errorSimpan.message;
         return;
     }
 
-    pesan.textContent = 'Pengumuman berhasil disimpan!';
+    // Ambil semua pengumuman
+    const {data, error: errorAmbil} = await supabaseClient
+        .from('pengumuman')
+        .select('id')
+        .order('id', {ascending: false});
+
+    if(errorAmbil){
+        pesan.textContent = 'Pengumuman baru tersimpan, tetapi pengumuman lama belum terhapus.';
+        await muatPengumuman();
+        return;
+    }
+
+    // Sisakan satu pengumuman terbaru
+    const idLama = data.slice(1).map(item => item.id);
+
+    if(idLama.length > 0){
+        const {error: errorHapus} = await supabaseClient
+            .from('pengumuman')
+            .delete()
+            .in('id', idLama);
+
+        if(errorHapus){
+            pesan.textContent = 'Pengumuman baru tersimpan, tetapi pengumuman lama gagal dihapus: ' + errorHapus.message;
+            await muatPengumuman();
+            return;
+        }
+    }
+
+    pesan.textContent = 'Pengumuman terbaru berhasil disimpan!';
 
     document.getElementById('judulPengumuman').value = '';
     document.getElementById('isiPengumuman').value = '';
 
     await muatPengumuman();
-
 }
-// UPLOAD JADWAL PEMBELAJARAN
+
+
+    // UPLOAD JADWAL PEMBELAJARAN
 async function uploadJadwal(){
 
     if(!penggunaAktif || penggunaAktif.role !== 'admin'){
