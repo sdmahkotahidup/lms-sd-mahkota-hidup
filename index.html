@@ -1419,6 +1419,7 @@ document.getElementById('formLogin')
 
 
 // MEMERIKSA PROFIL DAN ROLE
+
 async function tampilkanDashboard(user){
 
     const {data, error} = await supabaseClient
@@ -1433,16 +1434,13 @@ async function tampilkanDashboard(user){
 
     if(!data){
         await supabaseClient.auth.signOut();
-        throw new Error(
-            'Profil akun belum terdaftar. Hubungi administrator.'
-        );
+        throw new Error('Profil akun belum terdaftar. Hubungi administrator.');
     }
+
     if(data.status !== 'approved'){
-    await supabaseClient.auth.signOut();
-    throw new Error(
-        'Akun Anda masih menunggu persetujuan administrator.'
-    );
-}
+        await supabaseClient.auth.signOut();
+        throw new Error('Akun Anda masih menunggu persetujuan administrator.');
+    }
 
     if(!['admin','guru','siswa'].includes(data.role)){
         await supabaseClient.auth.signOut();
@@ -1451,127 +1449,37 @@ async function tampilkanDashboard(user){
 
     penggunaAktif = data;
 
-    document.getElementById('halamanLogin')
-        .classList.add('hidden');
+    document.getElementById('halamanLogin').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
 
-  document.getElementById('dashboard').classList.remove('hidden');
-document.getElementById('dashboardHome').style.display = 'block';
-
-    document.getElementById('judulDashboard')
-        .textContent =
-            'Dashboard ' + data.role.toUpperCase();
-
-    document.getElementById('identitasPengguna')
-        .textContent =
-            'Selamat datang, ' + data.nama +
-            ' (' + data.role + ')';
-
-    document.getElementById('detailProfil')
-        .textContent =
-            'Nama: ' + data.nama +
-            ' | Username: ' + data.username +
-            ' | Role: ' + data.role;
-document.getElementById('namaRole').textContent =
-    data.nama + ' (' + data.role + ')';
-    buatMenu(data.role);
-    
-}
-
-// MEMBUKA FORM PENDAFTARAN SISWA
-function bukaPendaftaran(){
-
-    document.getElementById('halamanLogin')
-        .classList.add('hidden');
-
-    document.getElementById('halamanDaftar')
-        .classList.remove('hidden');
-
-}
-
-
-// KEMBALI KE HALAMAN LOGIN
-function kembaliLogin(){
-
-    document.getElementById('halamanDaftar')
-        .classList.add('hidden');
-
-    document.getElementById('halamanLogin')
-        .classList.remove('hidden');
-
-    document.getElementById('formDaftar').reset();
-
-    document.getElementById('pesanDaftar').textContent = '';
-
-}
-    // PROSES PENDAFTARAN SISWA
-document.getElementById('formDaftar')
-.addEventListener('submit', async function(event){
-
-    event.preventDefault();
-
-    const nama = document.getElementById('daftarNama').value.trim();
-    const nisn = document.getElementById('daftarNisn').value.trim();
-    const email = document.getElementById('daftarEmail').value.trim();
-    const password = document.getElementById('daftarPassword').value;
-
-    const pesan = document.getElementById('pesanDaftar');
-    const tombol = document.getElementById('tombolDaftar');
-
-    tombol.disabled = true;
-    tombol.textContent = 'Mengirim pendaftaran...';
-    pesan.textContent = '';
-
-    try {
-
-        const { data, error } =
-            await supabaseClient.functions.invoke(
-                'daftar-siswa',
-                {
-                    body: {
-                        nama: nama,
-                        nisn: nisn,
-                        email: email,
-                        password: password
-                    }
-                }
-            );
-
-        if (error) {
-            throw error;
-        }
-
-        if (data.error) {
-            throw new Error(data.error);
-        }
-
-        pesan.textContent =
-            'Pendaftaran berhasil. Silakan menunggu persetujuan sekolah.';
-
-        pesan.className = 'success';
-
-        document.getElementById('formDaftar').reset();
-
-    } catch(error) {
-
-        pesan.textContent =
-            'Pendaftaran gagal: ' + error.message;
-
-        pesan.className = 'error';
-
-    } finally {
-
-        tombol.disabled = false;
-        tombol.textContent = 'Kirim Pendaftaran';
-
+    const dashboardHome = document.getElementById('dashboardHome');
+    if(dashboardHome){
+        dashboardHome.style.display = 'block';
     }
 
-});
+    const judul = document.getElementById('judulDashboard');
+    if(judul){
+        judul.textContent = 'Dashboard ' + data.role.toUpperCase();
+    }
 
+    const identitas = document.getElementById('identitasPengguna');
+    if(identitas){
+        identitas.textContent = 'Selamat datang, ' + data.nama + ' (' + data.role + ')';
+    }
 
-// MEMBUAT MENU TAMBAHAN BERDASARKAN ROLE
+    const profil = document.getElementById('detailProfil');
+    if(profil){
+        profil.textContent = 'Nama: ' + data.nama +
+            ' | Username: ' + data.username +
+            ' | Role: ' + data.role;
+    }
 
-// MEMBUAT MENU BERDASARKAN ROLE
+    document.getElementById('namaRole').textContent =
+        data.nama + ' (' + data.role + ')';
 
+    // MEMBUAT MENU SESUAI ROLE
+    buatMenu(data.role);
+}
 
 function buatMenu(role){
     const sidebar = document.getElementById('menuSidebar');
