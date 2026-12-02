@@ -2380,9 +2380,33 @@ function kirimPertanyaanAI() {
 
     kolom.value = '';
 }
-    // MEMBUKA FORM PENDAFTARAN GURU
+  // MEMBUKA FORM PENDAFTARAN GURU
 function bukaPendaftaranGuru() {
-    alert('Tombol pendaftaran guru sudah terhubung.');
+
+    document.getElementById('halamanLogin')
+        .classList.add('hidden');
+
+    document.getElementById('halamanDaftar')
+        .classList.add('hidden');
+
+    document.getElementById('halamanDaftarGuru')
+        .classList.remove('hidden');
+
+}
+
+// KEMBALI DARI PENDAFTARAN GURU
+function kembaliLoginGuru() {
+
+    document.getElementById('halamanDaftarGuru')
+        .classList.add('hidden');
+
+    document.getElementById('halamanLogin')
+        .classList.remove('hidden');
+
+    document.getElementById('formDaftarGuru').reset();
+
+    document.getElementById('pesanDaftarGuru').textContent = '';
+
 }
 </script>    
 
