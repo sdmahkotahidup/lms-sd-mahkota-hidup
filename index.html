@@ -1672,6 +1672,8 @@ document.getElementById('dashboardHome').style.display = 'none';
     // Muat data sesuai menu
     if(id === 'materi') muatMateri();
     if(id === 'tugas') muatTugas();
+
+    
     if(id === 'kuis') muatKuis();
     if(id === 'pengumuman') muatPengumuman();
     if(id === 'jadwal') muatJadwal();
@@ -1679,7 +1681,11 @@ document.getElementById('dashboardHome').style.display = 'none';
 
     window.scrollTo({top:0, behavior:'smooth'});
 }   
-
+// MEMBUKA FORM PENDAFTARAN SISWA
+function bukaPendaftaran(){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('halamanDaftar').classList.remove('hidden');
+}
 // KEMBALI KE BERANDA
 
 function tutup(){
