@@ -809,7 +809,7 @@ main:has(#dashboard:not(.hidden)) {
 /* AREA MENU DAN TENTANG SEKOLAH */
 .mh-dashboard-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 270px;
+grid-template-columns: 1fr;
     gap: 20px;
     margin: 0 22px 20px;
     align-items: stretch;
@@ -1273,61 +1273,18 @@ main:has(#dashboard:not(.hidden)) {
             </div>
         </div>
     </div>
+<!-- INFORMASI SEKOLAH -->
+<div class="mh-dashboard-grid">
 
-    <!-- MENU DAN INFORMASI SEKOLAH -->
-    <div class="mh-dashboard-grid">
-
-        <div class="mh-menu-area">
-            <h2>⭐ Menu Pembelajaran</h2>
-
-            <div class="mh-kartu-menu">
-                <button class="mh-kartu biru" onclick="buka('materi')">
-                    📖 <b>Materi</b>
-                    <small>Belajar hal baru</small>
-                </button>
-
-                <button class="mh-kartu hijau" onclick="buka('tugas')">
-                    📋 <b>Tugas</b>
-                    <small>Kerjakan tugasmu</small>
-                </button>
-
-                <button class="mh-kartu orange" onclick="buka('kuis')">
-                    ❓ <b>Kuis</b>
-                    <small>Uji pengetahuan</small>
-                </button>
-
-                <button class="mh-kartu ungu" onclick="buka('nilai')">
-                    📊 <b>Nilai</b>
-                    <small>Lihat hasil belajar</small>
-                </button>
-
-                <button class="mh-kartu cyan" onclick="buka('jadwal')">
-                    📅 <b>Jadwal Pembelajaran</b>
-                    <small>Lihat jadwal pelajaran</small>
-                </button>
-
-                <button class="mh-kartu pink" onclick="buka('pengumuman')">
-                    📢 <b>Pengumuman</b>
-                    <small>Informasi terbaru</small>
-                </button>
-
-                <button class="mh-kartu teal" onclick="buka('uploadTugas')">
-                    ☁️ <b>Upload Tugas</b>
-                    <small>Kirim hasil tugas</small>
-                </button>
-            </div>
-        </div>
-
-        <div class="mh-tentang">
-            <h2>🏫 Tentang Sekolah</h2>
-            <h3>SD Mahkota Hidup</h3>
-            <p>“Belajar, Berkarya, dan Berprestasi”</p>
-            <div class="mh-piala">🏆</div>
-            <p>Selamat datang di portal pembelajaran digital sekolah.</p>
-        </div>
-
+    <div class="mh-tentang">
+        <h2>🏫 Tentang Sekolah</h2>
+        <h3>SD Mahkota Hidup</h3>
+        <p>“Belajar, Berkarya, dan Berprestasi”</p>
+        <div class="mh-piala">🏆</div>
+        <p>Selamat datang di portal pembelajaran digital sekolah.</p>
     </div>
 
+</div>
     <!-- FOOTER DASHBOARD -->
     <div class="mh-footer">
         👑 LMS SD Mahkota Hidup
