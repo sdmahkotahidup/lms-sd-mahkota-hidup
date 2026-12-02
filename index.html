@@ -948,333 +948,94 @@ body:has(#dashboard:not(.hidden)) > header {
             ☰ Menu
         </button>
         
+
 <div id="dashboardHome">
-    
-<div class="mh-hero"></div>
 
-<p id="identitasPengguna">
-    Selamat Datang di LMS SD Mahkota Hidup
-</p>
-    
-<h1 id="judulDashboard" hidden>Dashboard</h1>
-        
-      
-<div class="card">
-    <h2>📚 Selamat Datang di Layanan LMS</h2>
-
-    <p>
-        Temukan berbagai layanan pembelajaran digital
-        SD Mahkota Hidup untuk mendukung kegiatan belajar
-        yang lebih mudah, menarik, dan menyenangkan.
-    </p>
-
-        
-<!-- INFORMASI DASHBOARD -->
-<div class="mh-info-grid">
-
- <div class="mh-info-panel">
-    <h2>📢 Pengumuman Terbaru</h2>
-
-    <p>Ada informasi terbaru dari sekolah?</p>
-
-    <button type="button" onclick="buka('pengumuman')">
-        📢 Lihat Pengumuman
-    </button>
-</div>
-    <div class="mh-info-panel">
-        <h2>🏫 Informasi Sekolah</h2>
-        <h3>SD Mahkota Hidup</h3>
-        <p>Belajar, Berkarya, dan Berprestasi.</p>
-        <p>Selamat datang di portal pembelajaran digital sekolah.</p>
-    </div>
-</div>
-</div> <!-- PENUTUP dashboardHome -->
-    </div>
-
-        <!-- PENUTUP DASHBOARD -->
-
-<!-- HALAMAN TUGAS -->
-        <!-- HALAMAN MATERI -->
-<section id="materi" class="detail">
-
-    <h2>📚 Materi Pembelajaran</h2>
-
-    <div id="daftarMateri">
-        Memuat materi...
-    </div>
-
-    <button onclick="tutup()">Kembali</button>
-
-</section>
-<section id="tugas" class="detail">
-
-    <h2>📝 Daftar Tugas</h2>
-
-    <div id="daftarTugas">
-        Memuat tugas...
-    </div>
-
-    <button onclick="tutup()">Kembali</button>
-
-</section>
-        <!-- HALAMAN KUIS -->
-<section id="kuis" class="detail">
-    <h2>❓ Kuis Pembelajaran</h2>
-
-   <div id="daftarKuis">
-    Memuat soal kuis...
-</div>
-
-<div id="hasilKuis"></div>
-
-<button
-    type="button"
-    id="tombolKirimKuis"
-    onclick="kirimJawabanKuis()"
-    style="display:none;"
->
-    Kirim Jawaban
-</button>
-
-    <button type="button" onclick="tutup()">Kembali</button>
-</section>
-    <section id="nilai" class="detail">
-        <h2>📊 Nilai Siswa</h2>
-        <p>Fitur nilai akan dihubungkan pada tahap berikutnya.</p>
-        <button onclick="tutup()">Kembali</button>
-    </section>
-<section id="jadwal" class="detail">
-
-    <h2>📅 Jadwal Pembelajaran</h2>
-
-    <div id="formJadwal" class="hidden">
-
-        <h3>Upload Jadwal Baru</h3>
-
-        <label>Pilih File Jadwal</label>
-
-        <input
-            type="file"
-            id="fileJadwal"
-            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-        ><br><br>
-
-
-        <button onclick="uploadJadwal()">
-            Upload Jadwal
-        </button>
-
-        <p id="pesanJadwal"></p>
-
-    </div>
-
-    <hr>
-
-    <h3>Daftar Jadwal</h3>
-
-    <div id="daftarJadwal">
-        Memuat jadwal...
-    </div>
-
-    <button onclick="tutup()">Kembali</button>
-
-</section>
-      
-<section id="pengumuman" class="detail">
-
-    <h2>📢 Pengumuman Sekolah</h2>
-
-    <div id="formPengumuman" class="hidden">
-
-        <h3>✍️ Buat Pengumuman Baru</h3>
-
-        <label>Judul Pengumuman</label>
-        <input
-            type="text"
-            id="judulPengumuman"
-            placeholder="Masukkan judul pengumuman"
-        >
-
-        <label>Isi Pengumuman</label>
-        <textarea
-            id="isiPengumuman"
-            placeholder="Tuliskan isi pengumuman"
-            rows="5"
-            style="width:100%; padding:12px;"
-        ></textarea>
-
-        <button onclick="simpanPengumuman()">
-            Simpan Pengumuman
-        </button>
-
-        <p id="pesanPengumuman"></p>
-
-    </div>
-
-    <hr>
-
-    <h3>📋 Daftar Pengumuman</h3>
-
-
-<h3>📢 Pengumuman Terbaru</h3>
-
-<button
-    type="button"
-    onclick="bukaPengumumanTerbaru()"
-    style="width:100%;padding:15px;background:#123b68;color:white;border:0;border-radius:12px;font-size:16px;cursor:pointer;"
->
-    📢 Klik untuk Melihat Pengumuman
-</button>
-
-<div id="daftarPengumuman" style="display:none;margin-top:15px;">
-    Memuat pengumuman...
-</div>
-
-<button type="button" onclick="tutup()">Kembali</button>
-
-</section>
-
-
-        <!-- HALAMAN ASISTEN AI MAHKOTA -->
-<section id="asistenAI" class="detail">
-
-    <h2>🤖 Asisten AI Mahkota</h2>
-    <p>Tanya apa saja tentang pelajaran, ya!</p>
-
-    <div style="background:#eff6ff;padding:18px;border-radius:15px;margin:15px 0;">
-        <h3>👋 Halo, teman belajar!</h3>
-        <p>Saya Asisten AI Mahkota. Saya siap membantu kamu belajar.</p>
-    </div>
-
-    <h3>💡 Contoh Pertanyaan</h3>
-
-    <button onclick="pilihPertanyaan('Mengapa langit berwarna biru?')">
-        Mengapa langit berwarna biru?
-    </button>
-
-    <button onclick="pilihPertanyaan('Apa itu pecahan?')">
-        Apa itu pecahan?
-    </button>
-
-    <button onclick="pilihPertanyaan('Buatkan latihan soal Matematika kelas IV')">
-        Latihan Matematika kelas IV
-    </button>
-
-    <hr>
-
-    <div id="percakapanAI"
-         style="background:#f8fafc;padding:15px;border-radius:12px;min-height:180px;">
-        <p>🤖 Halo! Ada yang ingin kamu pelajari hari ini?</p>
-    </div>
-
-    <textarea id="pertanyaanAI"
-        placeholder="Ketik pertanyaanmu di sini..."
-        rows="3"
-        style="width:100%;padding:12px;margin-top:12px;border:1px solid #cbd5e1;border-radius:10px;">
-    </textarea>
-
-    <button type="button" onclick="kirimPertanyaanAI()">
-        Kirim Pertanyaan
-    </button>
-
-    <p style="font-size:12px;color:#64748b;">
-        Asisten AI membantu belajar. Tetap bertanya kepada guru jika membutuhkan penjelasan lebih lanjut.
-    </p>
-
-    <button onclick="tutup()">Kembali</button>
-
-</section>
-    <section id="kelola" class="detail">
-        <h2>⚙️ Pengelolaan LMS</h2>
-        <p>Tambah akun guru dan siswa.</p>
-
-        <form id="formBuatAkun">
-
-            <label>Nama Lengkap</label>
-            <input type="text" id="namaAkun"
-                placeholder="Masukkan nama lengkap" required>
-
-            <label>Username</label>
-            <input type="text" id="usernameAkun"
-                placeholder="Masukkan username" required>
-
-            <label>Email</label>
-            <input type="email" id="emailAkun"
-                placeholder="Masukkan email akun" required>
-
-            <label>Kata Sandi</label>
-            <input type="password" id="passwordAkun"
-                placeholder="Minimal 8 karakter"
-                minlength="8" required>
-
-            <label>Jenis Akun</label>
-            <select id="roleAkun" required>
-                <option value="">Pilih jenis akun</option>
-                <option value="guru">Guru</option>
-                <option value="siswa">Siswa</option>
-            </select>
-
-            <button type="submit" id="tombolBuatAkun">
-                Buat Akun
+    <!-- BANNER UTAMA -->
+    <div class="mh-hero"></div>
+
+    <!-- PENGUMUMAN TERBARU -->
+    <div class="mh-pengumuman">
+        <div class="mh-pengumuman-judul">
+            <h2>📢 Pengumuman Terbaru</h2>
+            <button type="button" onclick="buka('pengumuman')">
+                Lihat Semua →
             </button>
+        </div>
+        <div class="mh-pengumuman-isi">
+            <strong>📅 02 Des 2026</strong>
+            <div>
+                <b>Selamat Belajar di LMS SD Mahkota Hidup</b>
+                <p>Tetap semangat belajar dan raih prestasi terbaik!</p>
+            </div>
+        </div>
+    </div>
 
-        </form>
+    <!-- MENU DAN INFORMASI SEKOLAH -->
+    <div class="mh-dashboard-grid">
 
-        <p id="pesanBuatAkun"></p>
+        <div class="mh-menu-area">
+            <h2>⭐ Menu Pembelajaran</h2>
 
-        <hr>
+            <div class="mh-kartu-menu">
+                <button class="mh-kartu biru" onclick="buka('materi')">
+                    📖 <b>Materi</b>
+                    <small>Belajar hal baru</small>
+                </button>
 
-        <h3>📋 Pendaftaran Siswa Baru</h3>
+                <button class="mh-kartu hijau" onclick="buka('tugas')">
+                    📋 <b>Tugas</b>
+                    <small>Kerjakan tugasmu</small>
+                </button>
 
-        <button type="button" onclick="muatPendaftar()">
-            Tampilkan Pendaftar
-        </button>
+                <button class="mh-kartu orange" onclick="buka('kuis')">
+                    ❓ <b>Kuis</b>
+                    <small>Uji pengetahuan</small>
+                </button>
 
-        <div id="daftarPendaftar">
-            Belum ada data yang ditampilkan.
+                <button class="mh-kartu ungu" onclick="buka('nilai')">
+                    📊 <b>Nilai</b>
+                    <small>Lihat hasil belajar</small>
+                </button>
+
+                <button class="mh-kartu cyan" onclick="buka('jadwal')">
+                    📅 <b>Jadwal Pembelajaran</b>
+                    <small>Lihat jadwal pelajaran</small>
+                </button>
+
+                <button class="mh-kartu pink" onclick="buka('pengumuman')">
+                    📢 <b>Pengumuman</b>
+                    <small>Informasi terbaru</small>
+                </button>
+
+                <button class="mh-kartu teal" onclick="buka('uploadTugas')">
+                    ☁️ <b>Upload Tugas</b>
+                    <small>Kirim hasil tugas</small>
+                </button>
+            </div>
         </div>
 
-        <button onclick="tutup()">Kembali</button>
-    </section>
+        <div class="mh-tentang">
+            <h2>🏫 Tentang Sekolah</h2>
+            <h3>SD Mahkota Hidup</h3>
+            <p>“Belajar, Berkarya, dan Berprestasi”</p>
+            <div class="mh-piala">🏆</div>
+            <p>Selamat datang di portal pembelajaran digital sekolah.</p>
+        </div>
 
-    <section id="profil" class="detail">
-        <h2>👤 Profil Pengguna</h2>
-        <p id="detailProfil"></p>
-        <button onclick="tutup()">Kembali</button>
-</section>
-<!-- HALAMAN UPLOAD TUGAS -->
-<section id="uploadTugas" class="detail">
+    </div>
 
-    <h2>📤 Upload Tugas</h2>
+    <!-- FOOTER DASHBOARD -->
+    <div class="mh-footer">
+        👑 LMS SD Mahkota Hidup
+        <span>•</span>
+        Maju Bersama untuk Pendidikan yang Lebih Baik
+        <span>⭐</span>
+    </div>
 
-    <p>Silakan unggah tugas pembelajaran di sini.</p>
-
-    <label>Pilih File Tugas</label>
-    <input
-        type="file"
-        id="fileTugas"
-        accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-    >
-<br><br>
-
-<button onclick="uploadTugasSekarang()">
-    📤 Upload Tugas
-</button>
-
-
-<p id="statusUploadTugas"></p>
-    <hr>
-
-<h3>📋 Daftar File Tugas</h3>
-<div id="daftarFileTugas">
-    Memuat file tugas...
 </div>
-    <br><br>
 
-    <button onclick="tutup()">Kembali</button>
-</section>
         
-</div> <!-- PENUTUP mh-content -->
 </div> <!-- PENUTUP mh-layout -->
 </section> <!-- PENUTUP DASHBOARD -->
         
