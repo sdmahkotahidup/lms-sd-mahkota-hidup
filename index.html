@@ -1448,6 +1448,27 @@ main:has(#dashboard:not(.hidden)) {
         Memuat pengumuman...
     </div>
 </section>
+    <!-- HALAMAN UPLOAD TUGAS -->
+<section id="uploadTugas" class="detail">
+    <h2>☁️ Upload Tugas</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <label>Pilih File Tugas</label>
+    <input type="file" id="fileTugas" required>
+
+    <button type="button" onclick="uploadTugasSekarang()">
+        Upload Tugas
+    </button>
+
+    <p id="statusUploadTugas"></p>
+
+    <div id="daftarFileTugas">
+        Memuat daftar tugas...
+    </div>
+</section>
 </main>
 
 <footer>© SD Mahkota Hidup</footer>
