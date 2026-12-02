@@ -2409,6 +2409,58 @@ function kembaliLoginGuru() {
     document.getElementById('pesanDaftarGuru').textContent = '';
 
 }
+    
+// PROSES PENDAFTARAN GURU
+document.getElementById('formDaftarGuru')
+    .addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const nama = document.getElementById('guruNama').value.trim();
+    const email = document.getElementById('guruEmail').value.trim();
+    const password = document.getElementById('guruPassword').value;
+
+    const pesan = document.getElementById('pesanDaftarGuru');
+    const tombol = document.getElementById('tombolDaftarGuru');
+
+    pesan.textContent = 'Sedang memproses pendaftaran...';
+    pesan.className = '';
+    tombol.disabled = true;
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke('daftar-guru', {
+                body: {
+                    nama: nama,
+                    email: email,
+                    password: password
+                }
+            });
+
+        if (error) throw error;
+        if (data.error) throw new Error(data.error);
+
+        pesan.textContent =
+            'Pendaftaran guru berhasil. Silakan menunggu persetujuan administrator.';
+        pesan.className = 'success';
+
+        document.getElementById('formDaftarGuru').reset();
+
+    } catch (error) {
+
+        pesan.textContent =
+            error.message || 'Pendaftaran gagal. Silakan coba kembali.';
+        pesan.className = 'error';
+
+    } finally {
+
+        tombol.disabled = false;
+
+    }
+
+});
+
 </script>    
 
 </body>
