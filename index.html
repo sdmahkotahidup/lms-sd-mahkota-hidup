@@ -1341,7 +1341,113 @@ main:has(#dashboard:not(.hidden)) {
         
 </div> <!-- PENUTUP mh-layout -->
 </section> <!-- PENUTUP DASHBOARD -->
-        
+   <!-- HALAMAN MATERI -->
+<section id="materi" class="detail">
+    <h2>📚 Materi Pembelajaran</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <div id="daftarMateri">
+        Memuat materi...
+    </div>
+</section>  
+    <!-- HALAMAN TUGAS -->
+<section id="tugas" class="detail">
+    <h2>📝 Tugas Pembelajaran</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <div id="daftarTugas">
+        Memuat tugas...
+    </div>
+</section>
+    <!-- HALAMAN KUIS -->
+<section id="kuis" class="detail">
+    <h2>❓ Kuis Pembelajaran</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <div id="daftarKuis">
+        Memuat soal kuis...
+    </div>
+
+    <div id="hasilKuis"></div>
+
+    <button
+        type="button"
+        id="tombolKirimKuis"
+        onclick="kirimKuis()"
+    >
+        Kirim Jawaban
+    </button>
+</section>
+    <!-- HALAMAN NILAI -->
+<section id="nilai" class="detail">
+    <h2>🏆 Nilai Siswa</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <div id="daftarNilai">
+        Data nilai akan ditampilkan di sini.
+    </div>
+</section>
+    <!-- HALAMAN JADWAL -->
+<section id="jadwal" class="detail">
+    <h2>📅 Jadwal Pembelajaran</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <form id="formJadwal" class="hidden">
+        <label>Upload File Jadwal</label>
+        <input type="file" id="fileJadwal" required>
+
+        <button type="button" onclick="uploadJadwal()">
+            Upload Jadwal
+        </button>
+
+        <p id="pesanJadwal"></p>
+    </form>
+
+    <div id="daftarJadwal">
+        Memuat jadwal...
+    </div>
+</section>
+    <!-- HALAMAN PENGUMUMAN -->
+<section id="pengumuman" class="detail">
+    <h2>📢 Pengumuman Sekolah</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <form id="formPengumuman" class="hidden">
+        <label>Judul Pengumuman</label>
+        <input type="text" id="judulPengumuman" required>
+
+        <label>Isi Pengumuman</label>
+        <textarea id="isiPengumuman" required></textarea>
+
+        <button type="button" onclick="simpanPengumuman()">
+            Simpan Pengumuman
+        </button>
+
+        <p id="pesanPengumuman"></p>
+    </form>
+
+    <div id="daftarPengumuman">
+        Memuat pengumuman...
+    </div>
+</section>
 </main>
 
 <footer>© SD Mahkota Hidup</footer>
@@ -2138,6 +2244,7 @@ document.getElementById('formBuatAkun')
 
 });
     
+  }  
 
  // MEMUAT DAFTAR PENDAFTAR SISWA DAN GURU
 async function muatPendaftar() {
