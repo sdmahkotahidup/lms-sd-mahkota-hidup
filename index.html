@@ -581,34 +581,37 @@ body:has(#dashboard:not(.hidden)) > header {
     aspect-ratio: 5.2 / 1;
 }
 
- 
-/* ===== SIDEBAR MODERN LMS MAHKOTA ===== */
+
+/* ===== SIDEBAR MODERN LMS MAHKOTA HIDUP ===== */
 
 .mh-layout {
     display: flex;
-    min-height: 80vh;
-    gap: 22px;
+    min-height: 85vh;
+    gap: 24px;
     align-items: stretch;
 }
 
 .mh-sidebar {
-    width: 250px;
-    min-width: 250px;
-    background: #123b68;
+    width: 260px;
+    min-width: 260px;
+    background: linear-gradient(180deg, #123b68, #082b50);
     color: white;
-    padding: 22px 15px;
-    border-radius: 18px;
-    min-height: 80vh;
+    padding: 24px 16px;
+    border-radius: 20px;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 6px 20px #123b6830;
+    box-shadow: 0 8px 25px rgba(18, 59, 104, 0.18);
 }
 
 .mh-sidebar h2 {
     color: white;
     font-size: 19px;
     text-align: center;
-    margin-bottom: 25px;
+    margin: 5px 0 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ffffff30;
+    letter-spacing: 0.5px;
 }
 
 .mh-sidebar button {
@@ -617,14 +620,29 @@ body:has(#dashboard:not(.hidden)) > header {
     text-align: left;
     background: transparent;
     color: white;
-    padding: 13px;
+    padding: 14px 15px;
     margin: 5px 0;
-    border-radius: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 
 .mh-sidebar button:hover,
 .mh-sidebar button.active {
     background: #2563a6;
+    transform: translateX(3px);
+}
+
+.mh-sidebar #menuSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mh-sidebar p {
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .mh-content {
@@ -637,6 +655,29 @@ body:has(#dashboard:not(.hidden)) > header {
 }
 
 @media (max-width: 700px) {
+    .mh-layout {
+        display: block;
+    }
+
+    .mh-sidebar {
+        display: none;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        margin-bottom: 18px;
+    }
+
+    .mh-sidebar.open {
+        display: flex;
+    }
+
+    .mh-toggle {
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+}
+
+    
     .mh-layout {
         display: block;
     }
