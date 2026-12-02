@@ -2066,13 +2066,12 @@ async function muatJadwal(){
     const tempat = document.getElementById('daftarJadwal');
     const form = document.getElementById('formJadwal');
 
+if(form){
     form.classList.toggle(
         'hidden',
- 
-        
         !penggunaAktif || penggunaAktif.role !== 'admin'
     );
-
+}
     tempat.textContent = 'Memuat jadwal...';
 
     const {data,error} = await supabaseClient
