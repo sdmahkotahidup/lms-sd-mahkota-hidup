@@ -1324,6 +1324,71 @@ grid-template-columns: 1fr;
         Memuat tugas...
     </div>
 </section>
+        <!-- HALAMAN KUIS -->
+<section id="kuis" class="detail">
+    <h2>❓ Kuis Pembelajaran</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <div id="daftarKuis">Memuat soal kuis...</div>
+    <div id="hasilKuis"></div>
+    <button type="button" id="tombolKirimKuis">
+        Kirim Jawaban
+    </button>
+</section>
+
+<!-- HALAMAN NILAI -->
+<section id="nilai" class="detail">
+    <h2>🏆 Nilai Pembelajaran</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <div id="daftarNilai">Data nilai akan ditampilkan di sini.</div>
+</section>
+
+<!-- HALAMAN JADWAL -->
+<section id="jadwal" class="detail">
+    <h2>📅 Jadwal Pembelajaran</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <div id="daftarJadwal">Memuat jadwal...</div>
+</section>
+
+<!-- HALAMAN PENGUMUMAN -->
+<section id="pengumuman" class="detail">
+    <h2>📢 Pengumuman</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <div id="daftarPengumuman">Memuat pengumuman...</div>
+</section>
+
+<!-- HALAMAN KELOLA LMS -->
+<section id="kelola" class="detail">
+    <h2>⚙️ Kelola LMS</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <p>Halaman pengelolaan LMS.</p>
+</section>
+
+<!-- HALAMAN PROFIL -->
+<section id="profil" class="detail">
+    <h2>👤 Profil Pengguna</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+    <div id="identitasProfil">Informasi profil pengguna.</div>
+</section>
+
+<!-- HALAMAN ASISTEN AI -->
+<section id="asistenAI" class="detail">
+    <h2>🤖 Asisten AI Pembelajaran</h2>
+    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
+
+    <div id="percakapanAI">
+        Selamat datang! Silakan tanyakan sesuatu tentang pelajaran.
+    </div>
+
+    <input
+        type="text"
+        id="pertanyaanAI"
+        placeholder="Tulis pertanyaan di sini..."
+    >
+
+    <button type="button" onclick="kirimPertanyaanAI()">
+        Kirim Pertanyaan
+    </button>
+</section>
 </div>
 
         
