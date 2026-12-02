@@ -687,6 +687,309 @@ body:has(#dashboard:not(.hidden)) > header {
     }
 }
 
+    
+/* ===== DESAIN DASHBOARD SESUAI GAMBAR ACUAN ===== */
+
+main:has(#dashboard:not(.hidden)) {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#dashboard {
+    width: 100%;
+}
+
+.mh-layout {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-height: 100vh;
+    background: #eaf4ff;
+}
+
+/* SIDEBAR KIRI */
+.mh-sidebar {
+    flex: 0 0 300px;
+    width: 300px;
+    min-width: 300px;
+    min-height: 100vh;
+    padding: 25px 12px;
+    border-radius: 0;
+    background: linear-gradient(180deg, #0753a2, #06336c);
+    box-shadow: 3px 0 15px #123b6820;
+}
+
+.mh-sidebar h2 {
+    font-size: 22px;
+    padding-bottom: 25px;
+}
+
+.mh-sidebar button {
+    padding: 15px 18px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+/* KONTEN KANAN */
+.mh-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+    background: #eaf4ff;
+}
+
+.mh-toggle {
+    display: none;
+}
+
+/* BANNER */
+#dashboard .mh-hero {
+    width: 100%;
+    aspect-ratio: 5.2 / 1;
+    min-height: 0;
+    margin: 0 0 22px;
+    border: 0;
+    border-radius: 0 0 18px 18px;
+    background-size: 100% 100%;
+}
+
+/* PENGUMUMAN */
+.mh-pengumuman {
+    padding: 18px 24px;
+    margin: 0 22px 18px;
+    background: linear-gradient(135deg, #ffffff, #edf6ff);
+    border: 1px solid #cfe3fb;
+    border-radius: 22px;
+    box-shadow: 0 5px 18px #123b6812;
+}
+
+.mh-pengumuman-judul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #dbeafe;
+    padding-bottom: 12px;
+}
+
+.mh-pengumuman-judul h2 {
+    color: #123b82;
+    margin: 0;
+    font-size: 25px;
+}
+
+.mh-pengumuman-judul button {
+    background: #0878e8;
+    border-radius: 25px;
+    padding: 12px 22px;
+}
+
+.mh-pengumuman-isi {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-top: 15px;
+    color: #123b82;
+}
+
+.mh-pengumuman-isi strong {
+    background: #ffedbd;
+    color: #bd5a00;
+    padding: 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.mh-pengumuman-isi p {
+    margin: 6px 0 0;
+}
+
+/* AREA MENU DAN TENTANG SEKOLAH */
+.mh-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 20px;
+    margin: 0 22px 20px;
+    align-items: stretch;
+}
+
+.mh-menu-area,
+.mh-tentang {
+    background: #edf6ff;
+    border: 1px solid #cfe3fb;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 5px 18px #123b6812;
+}
+
+.mh-menu-area h2,
+.mh-tentang h2 {
+    color: #123b82;
+    font-size: 25px;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #cfe3fb;
+}
+
+/* KARTU MENU BERWARNA */
+.mh-kartu-menu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.mh-kartu {
+    min-width: 0;
+    min-height: 105px;
+    margin: 0;
+    padding: 14px 10px;
+    border: 0;
+    border-radius: 18px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    box-shadow: 0 5px 12px #0002;
+    transition: transform .2s ease;
+}
+
+.mh-kartu:hover {
+    transform: translateY(-4px);
+}
+
+.mh-kartu b {
+    font-size: 19px;
+}
+
+.mh-kartu small {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.mh-kartu.biru {
+    background: linear-gradient(135deg, #0799ed, #075bd5);
+}
+
+.mh-kartu.hijau {
+    background: linear-gradient(135deg, #65d52b, #18a43c);
+}
+
+.mh-kartu.orange {
+    background: linear-gradient(135deg, #ffb11b, #ef7500);
+}
+
+.mh-kartu.ungu {
+    background: linear-gradient(135deg, #bd62e8, #792ac5);
+}
+
+.mh-kartu.cyan {
+    background: linear-gradient(135deg, #13c8df, #0093b7);
+}
+
+.mh-kartu.pink {
+    background: linear-gradient(135deg, #ff7195, #e60059);
+}
+
+.mh-kartu.teal {
+    background: linear-gradient(135deg, #10c9b9, #00948e);
+}
+
+/* TENTANG SEKOLAH */
+.mh-tentang {
+    text-align: center;
+    background: linear-gradient(180deg, #e6f5ff, #c9eaff);
+}
+
+.mh-tentang h3 {
+    color: #123b82;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+.mh-tentang p {
+    color: #123b82;
+    line-height: 1.7;
+    font-weight: 600;
+}
+
+.mh-piala {
+    font-size: 90px;
+    margin: 20px 0;
+}
+
+/* FOOTER DASHBOARD */
+.mh-footer {
+    margin-top: 15px;
+    padding: 22px 15px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(90deg, #0753a2, #008eea);
+    border-radius: 25px 25px 0 0;
+}
+
+.mh-footer span {
+    margin: 0 12px;
+}
+
+/* TAMPILAN HP DAN TABLET */
+@media (max-width: 900px) {
+    .mh-layout {
+        display: block;
+    }
+
+    .mh-sidebar {
+        display: none;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .mh-sidebar.open {
+        display: flex;
+    }
+
+    .mh-toggle {
+        display: inline-block;
+    }
+
+    .mh-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mh-kartu-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #dashboard .mh-hero {
+        aspect-ratio: 3 / 1;
+    }
+}
+
+@media (max-width: 500px) {
+    .mh-pengumuman,
+    .mh-dashboard-grid {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+
+    .mh-pengumuman-isi {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mh-pengumuman-judul h2,
+    .mh-menu-area h2,
+    .mh-tentang h2 {
+        font-size: 19px;
+    }
+}
+
    
 </style>
 </head>
