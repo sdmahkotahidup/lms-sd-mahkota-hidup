@@ -2077,7 +2077,8 @@ document.getElementById('formBuatAkun')
 
 });
     
-// MEMUAT DAFTAR SISWA YANG MENUNGGU PERSETUJUAN
+
+ // MEMUAT DAFTAR PENDAFTAR SISWA DAN GURU
 async function muatPendaftar() {
     const tempat = document.getElementById('daftarPendaftar');
 
@@ -2094,13 +2095,13 @@ async function muatPendaftar() {
         if (data.error) throw new Error(data.error);
 
         if (!data.data || data.data.length === 0) {
-            tempat.textContent = 'Belum ada siswa yang menunggu persetujuan.';
+            tempat.textContent = 'Belum ada siswa atau guru yang menunggu persetujuan.';
             return;
         }
 
         tempat.innerHTML = '';
 
-        data.data.forEach(function(siswa) {
+        data.data.forEach(function(pendaftar) {
             const kartu = document.createElement('div');
             kartu.style.padding = '12px';
             kartu.style.margin = '10px 0';
@@ -2108,18 +2109,36 @@ async function muatPendaftar() {
             kartu.style.borderRadius = '8px';
 
             const nama = document.createElement('p');
-            nama.textContent = 'Nama: ' + siswa.nama;
+            nama.textContent = 'Nama: ' + pendaftar.nama;
 
-            const nisn = document.createElement('p');
-            nisn.textContent = 'NISN: ' + (siswa.nisn || '-');
+            const jenis = document.createElement('p');
+            jenis.textContent = 'Jenis akun: ' +
+                (pendaftar.role === 'guru' ? 'Guru' : 'Siswa');
 
-            const tombol = document.createElement('button');
-            tombol.textContent = 'Setujui Siswa';
-            tombol.addEventListener('click', function() {
-                setujuiPendaftar(siswa.id);
+            kartu.append(nama, jenis);
+
+            if (pendaftar.role === 'siswa') {
+                const nisn = document.createElement('p');
+                nisn.textContent = 'NISN: ' + (pendaftar.nisn || '-');
+                kartu.appendChild(nisn);
+            }
+
+            const tombolSetuju = document.createElement('button');
+            tombolSetuju.textContent = 'Setujui';
+            tombolSetuju.style.marginRight = '8px';
+            tombolSetuju.addEventListener('click', function() {
+                prosesPendaftar(pendaftar.id, pendaftar.role, 'setujui');
             });
 
-            kartu.append(nama, nisn, tombol);
+            const tombolTolak = document.createElement('button');
+            tombolTolak.textContent = 'Tolak';
+            tombolTolak.style.backgroundColor = '#dc2626';
+            tombolTolak.style.color = 'white';
+            tombolTolak.addEventListener('click', function() {
+                prosesPendaftar(pendaftar.id, pendaftar.role, 'tolak');
+            });
+
+            kartu.append(tombolSetuju, tombolTolak);
             tempat.appendChild(kartu);
         });
 
@@ -2128,30 +2147,42 @@ async function muatPendaftar() {
     }
 }
 
-// MENYETUJUI PENDAFTARAN SISWA
-async function setujuiPendaftar(id) {
-    if (!confirm('Apakah siswa ini akan disetujui?')) return;
+
+// MENYETUJUI ATAU MENOLAK PENDAFTAR
+async function prosesPendaftar(id, role, aksi) {
+    const jenis = role === 'guru' ? 'guru' : 'siswa';
+    const tindakan = aksi === 'setujui' ? 'menyetujui' : 'menolak';
+
+    if (!confirm('Apakah Bapak yakin ingin ' + tindakan + ' pendaftar ' + jenis + ' ini?')) {
+        return;
+    }
 
     try {
         const { data, error } =
             await supabaseClient.functions.invoke(
                 'kelola-pendaftaran-siswa',
-                { body: { aksi: 'setujui', id: id } }
+                {
+                    body: {
+                        aksi: aksi,
+                        id: id,
+                        role: role
+                    }
+                }
             );
 
         if (error) throw error;
         if (data.error) throw new Error(data.error);
 
-        alert('Siswa berhasil disetujui.');
-        muatPendaftar();
+        alert(data.message);
+        await muatPendaftar();
 
     } catch (error) {
-        alert('Gagal menyetujui siswa: ' + error.message);
+        alert('Gagal memproses pendaftar: ' + error.message);
     }
 }
 
-// LOGOUT
-async function logout(){
+    
+    async function logout(){
 
     const {error} = await supabaseClient.auth.signOut();
 
