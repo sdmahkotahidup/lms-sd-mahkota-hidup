@@ -509,60 +509,70 @@ body:has(#dashboard:not(.hidden)) > header {
     box-sizing: border-box;
 }
 
+/* ===== DESAIN KARTU SAMBUTAN DASHBOARD ===== */
+
 #dashboard .mh-content #dashboardHome > .card {
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 26px;
-    margin-top: 22px;
-    box-shadow: 0 8px 25px rgba(15, 40, 70, 0.07);
+    background: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 22px;
+    padding: 30px;
+    margin-top: 24px;
+    box-shadow: 0 8px 28px rgba(18, 59, 104, 0.08);
 }
 
 #dashboard .mh-content #dashboardHome > .card h2 {
     color: #123b68;
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: 0.3px;
+    margin-top: 0;
+    margin-bottom: 14px;
 }
 
 #dashboard .mh-content #dashboardHome > .card p {
     color: #52657a;
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.9;
     margin-top: 10px;
     margin-bottom: 22px;
 }
 
-#dashboard #menuPengguna .card {
-    border: 1px solid #dbe4f0;
+#dashboard .mh-info-panel {
+    border: 1px solid #dce7f5;
     border-radius: 18px;
-    min-height: 160px;
-    padding: 22px;
     background: #ffffff;
-    box-shadow: 0 5px 16px rgba(18, 59, 104, 0.06);
-    transition: all 0.25s ease;
 }
 
-#dashboard #menuPengguna .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(18, 59, 104, 0.13);
-    border-color: #7da9dc;
-}
-#dashboard .mh-info-panel {
-    border: 1px solid #e2e8f0;
+#dashboard .mh-info-panel h2 {
+    color: #123b68;
 }
 
 #dashboard #identitasPengguna {
-    background: linear-gradient(135deg, #ffffff, #eff6ff);
-    padding: 22px 24px;
-    border-radius: 14px;
+    background: linear-gradient(135deg, #ffffff, #eaf3ff);
+    border: 1px solid #d5e5fa;
+    padding: 24px;
+    border-radius: 18px;
     color: #123b68;
     font-size: 22px;
     font-weight: bold;
     text-align: center;
-    margin: 20px 0;
-    box-shadow: 0 4px 14px rgba(15, 40, 70, 0.10);
+    margin: 22px 0;
+    box-shadow: 0 6px 20px rgba(15, 40, 70, 0.08);
     animation: mhMuncul 0.7s ease;
+}
+
+@media (max-width: 700px) {
+    #dashboard .mh-content #dashboardHome > .card {
+        padding: 20px;
+    }
+
+    #dashboard .mh-content #dashboardHome > .card h2 {
+        font-size: 21px;
+    }
+
+    #dashboard #identitasPengguna {
+        font-size: 18px;
+        padding: 18px;
+    }
 }
     
 @keyframes mhMuncul {
