@@ -1692,11 +1692,21 @@ async function muatTugas(){
 }
 
 
-// MEMUAT KUIS
+
+    
+// MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
 async function muatKuis(){
 
     const tempat = document.getElementById('daftarKuis');
+    const tombolKirim = document.getElementById('tombolKirimKuis');
+    const hasil = document.getElementById('hasilKuis');
+
+    const role = penggunaAktif?.role;
+
     tempat.textContent = 'Sedang mengambil soal...';
+
+    tombolKirim.style.display = 'none';
+    hasil.textContent = '';
 
     const {data,error} = await supabaseClient
         .from('soal_kuis_tampil')
@@ -1713,6 +1723,54 @@ async function muatKuis(){
 
     if(!data || data.length === 0){
         tempat.textContent = 'Belum ada soal.';
+        return;
+    }
+
+    // TAMPILAN KHUSUS GURU DAN ADMIN
+    if(role === 'guru' || role === 'admin'){
+
+        const info = document.createElement('p');
+
+        info.textContent = role === 'guru'
+            ? 'Anda masuk sebagai Guru. Halaman ini untuk melihat soal kuis.'
+            : 'Anda masuk sebagai Admin. Halaman ini untuk memantau soal kuis.';
+
+        tempat.appendChild(info);
+
+        data.forEach(function(item,index){
+
+            const kartu = document.createElement('div');
+            kartu.className = 'item';
+
+            const pertanyaan = document.createElement('h3');
+            pertanyaan.textContent =
+                (index+1) + '. ' + item.pertanyaan;
+
+            kartu.appendChild(pertanyaan);
+
+            [
+                ['A',item.pilihan_a],
+                ['B',item.pilihan_b],
+                ['C',item.pilihan_c],
+                ['D',item.pilihan_d]
+            ].forEach(function(p){
+
+                const pilihan = document.createElement('p');
+                pilihan.textContent = p[0] + '. ' + p[1];
+                kartu.appendChild(pilihan);
+
+            });
+
+            tempat.appendChild(kartu);
+
+        });
+
+        return;
+    }
+
+    // TAMPILAN KHUSUS SISWA
+    if(role !== 'siswa'){
+        tempat.textContent = 'Peran pengguna tidak dikenali.';
         return;
     }
 
@@ -1759,15 +1817,14 @@ async function muatKuis(){
     });
 
     const catatan = document.createElement('p');
-    catatan.textContent =
-        'Jumlah soal: ' + data.length +
-        '. Fitur pengiriman dan penilaian akan dibuat berikutnya.';
+    catatan.textContent = 'Jumlah soal: ' + data.length;
 
-   tempat.appendChild(catatan);
-// Tampilkan tombol kirim jawaban
-document.getElementById('tombolKirimKuis').style.display = 'block';
+    tempat.appendChild(catatan);
+
+    tombolKirim.style.display = 'block';
 
 } // PENUTUP FUNCTION muatKuis
+
 
 // MEMUAT PENGUMUMAN
 
