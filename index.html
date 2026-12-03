@@ -1345,7 +1345,22 @@ grid-template-columns: 1fr;
 <section id="jadwal" class="detail">
     <h2>📅 Jadwal Pembelajaran</h2>
     <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
-    <div id="daftarJadwal">Memuat jadwal...</div>
+
+<!-- FORM UPLOAD JADWAL KHUSUS ADMIN -->
+<div id="formJadwal" class="hidden">
+    <h3>Upload Jadwal Pembelajaran</h3>
+
+    <input type="file" id="fileJadwal" accept=".pdf">
+
+    <button type="button" onclick="uploadJadwalSekarang()">
+        Upload Jadwal
+    </button>
+
+    <p id="statusUploadJadwal"></p>
+</div>
+
+<div id="daftarJadwal">Memuat jadwal...</div>
+
 </section>
 
 <!-- HALAMAN PENGUMUMAN -->
@@ -2557,6 +2572,68 @@ document.getElementById('fileTugas').value = '';
 muatDaftarFileTugas();
 }
 
+
+async function uploadJadwalSekarang(){
+
+    if(!penggunaAktif || penggunaAktif.role !== 'admin'){
+        alert('Hanya Admin yang boleh mengunggah jadwal.');
+        return;
+    }
+
+    const file = document.getElementById('fileJadwal').files[0];
+    const status = document.getElementById('statusUploadJadwal');
+
+    if(!file){
+        status.textContent = 'Silakan pilih file PDF terlebih dahulu.';
+        return;
+    }
+
+    if(file.type !== 'application/pdf'){
+        status.textContent = 'File harus berformat PDF.';
+        return;
+    }
+
+    if(file.size > 10 * 1024 * 1024){
+        status.textContent = 'Ukuran file maksimal 10 MB.';
+        return;
+    }
+
+    const namaAman = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const lokasiFile = Date.now() + '_' + namaAman;
+
+    status.textContent = 'Sedang mengunggah jadwal...';
+
+    const {data, error} = await supabaseClient
+        .storage
+        .from('jadwal pembelajaran')
+        .upload(lokasiFile, file);
+
+    if(error){
+        status.textContent = 'Gagal mengunggah: ' + error.message;
+        return;
+    }
+
+    const {error:dbError} = await supabaseClient
+        .from('jadwal_pembelajaran')
+        .insert({
+            nama_file: file.name,
+            lokasi_file: data.path,
+            diunggah_oleh: penggunaAktif.nama
+        });
+
+    if(dbError){
+        status.textContent = 'File terunggah, tetapi data gagal disimpan: ' + dbError.message;
+        return;
+    }
+
+    status.textContent = 'Jadwal berhasil diunggah!';
+    document.getElementById('fileJadwal').value = '';
+
+    muatJadwal();
+}
+
+
+    
 // MEMUAT DAFTAR FILE TUGAS
 async function muatDaftarFileTugas(){
 
