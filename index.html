@@ -1804,7 +1804,84 @@ async function muatNilai(){
 }
     
 // MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
+// MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
+async function muatKuis(){
 
+    const tempat = document.getElementById('daftarKuis');
+    const tombol = document.getElementById('tombolKirimKuis');
+    const hasil = document.getElementById('hasilKuis');
+
+    tempat.textContent = 'Memuat soal kuis...';
+    hasil.textContent = '';
+    tombol.style.display = 'none';
+
+    try {
+
+        const {data,error} = await supabaseClient
+            .from('soal_kuis_tampil')
+            .select('id,kuis_id,pertanyaan,pilihan_a,pilihan_b,pilihan_c,pilihan_d')
+            .eq('kuis_id',1)
+            .order('id',{ascending:true});
+
+        if(error) throw error;
+
+        tempat.replaceChildren();
+
+        if(!data || data.length === 0){
+            tempat.textContent = 'Belum ada soal kuis.';
+            return;
+        }
+
+        data.forEach(function(item,index){
+
+            const kartu = document.createElement('div');
+            kartu.className = 'item';
+
+            const pertanyaan = document.createElement('p');
+            pertanyaan.textContent = (index + 1) + '. ' + item.pertanyaan;
+            kartu.appendChild(pertanyaan);
+
+            const pilihan = [
+                ['A',item.pilihan_a],
+                ['B',item.pilihan_b],
+                ['C',item.pilihan_c],
+                ['D',item.pilihan_d]
+            ];
+
+            pilihan.forEach(function(p){
+
+                const label = document.createElement('label');
+                label.style.display = 'block';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'soal_' + item.id;
+                radio.value = p[0];
+
+                if(penggunaAktif && penggunaAktif.role === 'siswa'){
+                    label.appendChild(radio);
+                }
+
+                label.appendChild(
+                    document.createTextNode(' ' + p[0] + '. ' + p[1])
+                );
+
+                kartu.appendChild(label);
+            });
+
+            tempat.appendChild(kartu);
+        });
+
+        if(penggunaAktif && penggunaAktif.role === 'siswa'){
+            tombol.style.display = 'block';
+        }
+
+    } catch(error){
+
+        tempat.textContent = 'Gagal memuat soal: ' + error.message;
+
+    }
+}
 // FUNGSI MENGIRIM JAWABAN KUIS
 async function kirimJawabanKuis(){
 
