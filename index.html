@@ -1522,9 +1522,9 @@ async function tampilkanDashboard(user){
 
     const profil = document.getElementById('detailProfil');
     if(profil){
-        profil.textContent = 'Nama    : ' + data.nama +
-            ' | Username              : ' + data.username +
-            ' | Role                  : ' + data.role;
+        profil.textContent = 'Nama        : ' + data.nama +
+            ' |               Username    : ' + data.username +
+            ' |               Role        : ' + data.role;
     }
 
 const namaRole = document.getElementById('namaRole');
@@ -1535,9 +1535,9 @@ if(namaRole){
 const identitasProfil = document.getElementById('identitasProfil');
 if(identitasProfil){
     identitasProfil.innerHTML =
-        'Nama: ' + data.nama +
+        'Nama        : ' + data.nama +
         '<br>Username: ' + data.username +
-        '<br>Role: ' + data.role;
+        '<br>Role    : ' + data.role;
 }
 
     // MEMBUAT MENU SESUAI ROLE
