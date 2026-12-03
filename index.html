@@ -1767,43 +1767,72 @@ async function muatTugas(){
 }
 
 // MEMUAT DATA NILAI
+
 async function muatNilai(){
 
     const tempat = document.getElementById('daftarNilai');
     tempat.textContent = 'Memuat nilai...';
 
-    const {data,error} = await supabaseClient
+    const {data:nilaiData,error:nilaiError} = await supabaseClient
         .from('nilai')
         .select('*')
         .order('created_at',{ascending:false});
 
-    if(error){
-        tempat.textContent = 'Gagal memuat nilai: ' + error.message;
+    if(nilaiError){
+        tempat.textContent = 'Gagal memuat nilai: ' + nilaiError.message;
         return;
     }
 
     tempat.replaceChildren();
 
-    if(!data || data.length === 0){
+    if(!nilaiData || nilaiData.length === 0){
         tempat.textContent = 'Belum ada nilai yang tersimpan.';
         return;
     }
 
-    data.forEach(function(item){
+    const siswaIds = [...new Set(
+        nilaiData.map(item => item.siswa_id).filter(Boolean)
+    )];
+
+    const {data:profilData,error:profilError} = await supabaseClient
+        .from('profiles')
+        .select('id,nama')
+        .in('id',siswaIds);
+
+    if(profilError){
+        tempat.textContent = 'Gagal memuat nama siswa: ' + profilError.message;
+        return;
+    }
+
+    const namaSiswa = new Map();
+
+    (profilData || []).forEach(function(profil){
+        namaSiswa.set(profil.id,profil.nama);
+    });
+
+    nilaiData.forEach(function(item){
+
         const kartu = document.createElement('div');
         kartu.className = 'item';
 
-        kartu.innerHTML = `
-            <p><strong>ID Siswa:</strong> ${item.siswa_id}</p>
-            <p><strong>ID Kuis:</strong> ${item.kuis_id}</p>
-            <p><strong>Skor:</strong> ${item.skor}</p>
-        `;
+        const nama = document.createElement('p');
+        nama.textContent = 'Nama Siswa: ' +
+            (namaSiswa.get(item.siswa_id) || 'Nama tidak ditemukan');
+
+        const kuis = document.createElement('p');
+        kuis.textContent = 'ID Kuis: ' + item.kuis_id;
+
+        const skor = document.createElement('p');
+        skor.textContent = 'Skor: ' + item.skor;
+
+        kartu.appendChild(nama);
+        kartu.appendChild(kuis);
+        kartu.appendChild(skor);
 
         tempat.appendChild(kartu);
     });
 }
-    
-// MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
+
 // MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
 async function muatKuis(){
 
