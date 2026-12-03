@@ -1804,137 +1804,81 @@ async function muatNilai(){
 }
     
 // MEMUAT KUIS BERDASARKAN PERAN PENGGUNA
-async function muatKuis(){
 
-    const tempat = document.getElementById('daftarKuis');
-    const tombolKirim = document.getElementById('tombolKirimKuis');
+// FUNGSI MENGIRIM JAWABAN KUIS
+async function kirimJawabanKuis(){
+
+    const tombol = document.getElementById('tombolKirimKuis');
     const hasil = document.getElementById('hasilKuis');
 
-    const role = penggunaAktif?.role;
-
-    tempat.textContent = 'Sedang mengambil soal...';
-
-    tombolKirim.style.display = 'none';
-    hasil.textContent = '';
-
-    const {data,error} = await supabaseClient
-        .from('soal_kuis_tampil')
-        .select('id,kuis_id,pertanyaan,pilihan_a,pilihan_b,pilihan_c,pilihan_d')
-        .eq('kuis_id',1)
-        .order('id',{ascending:true});
-
-    if(error){
-        tempat.textContent = 'Gagal: ' + error.message;
+    if(!penggunaAktif || penggunaAktif.role !== 'siswa'){
+        hasil.textContent = 'Hanya siswa yang dapat mengirim jawaban.';
         return;
     }
 
-    tempat.replaceChildren();
+    tombol.disabled = true;
+    hasil.textContent = 'Sedang memeriksa jawaban...';
 
-    if(!data || data.length === 0){
-        tempat.textContent = 'Belum ada soal.';
-        return;
-    }
+    let berhasil = false;
 
-    // TAMPILAN KHUSUS GURU DAN ADMIN
-    if(role === 'guru' || role === 'admin'){
+    try {
 
-        const info = document.createElement('p');
+        const {data:soal,error:errorSoal} = await supabaseClient
+            .from('soal_kuis_tampil')
+            .select('id')
+            .eq('kuis_id',1)
+            .order('id',{ascending:true});
 
-        info.textContent = role === 'guru'
-            ? 'Anda masuk sebagai Guru. Halaman ini untuk melihat soal kuis.'
-            : 'Anda masuk sebagai Admin. Halaman ini untuk memantau soal kuis.';
+        if(errorSoal) throw errorSoal;
 
-        tempat.appendChild(info);
+        const jawaban = {};
 
-        data.forEach(function(item,index){
+        for(const item of soal){
 
-            const kartu = document.createElement('div');
-            kartu.className = 'item';
-
-            const pertanyaan = document.createElement('h3');
-            pertanyaan.textContent =
-                (index+1) + '. ' + item.pertanyaan;
-
-            kartu.appendChild(pertanyaan);
-
-            [
-                ['A',item.pilihan_a],
-                ['B',item.pilihan_b],
-                ['C',item.pilihan_c],
-                ['D',item.pilihan_d]
-            ].forEach(function(p){
-
-                const pilihan = document.createElement('p');
-                pilihan.textContent = p[0] + '. ' + p[1];
-                kartu.appendChild(pilihan);
-
-            });
-
-            tempat.appendChild(kartu);
-
-        });
-
-        return;
-    }
-
-    // TAMPILAN KHUSUS SISWA
-    if(role !== 'siswa'){
-        tempat.textContent = 'Peran pengguna tidak dikenali.';
-        return;
-    }
-
-    data.forEach(function(item,index){
-
-        const kartu = document.createElement('div');
-        kartu.className = 'item';
-
-        const pertanyaan = document.createElement('h3');
-        pertanyaan.textContent =
-            (index+1) + '. ' + item.pertanyaan;
-
-        kartu.appendChild(pertanyaan);
-
-        [
-            ['A',item.pilihan_a],
-            ['B',item.pilihan_b],
-            ['C',item.pilihan_c],
-            ['D',item.pilihan_d]
-        ].forEach(function(p){
-
-            const label = document.createElement('label');
-            label.style.display = 'block';
-            label.style.padding = '7px';
-
-            const radio = document.createElement('input');
-            radio.type = 'radio';
-            radio.name = 'soal_' + item.id;
-            radio.value = p[0];
-            radio.style.width = 'auto';
-            radio.style.margin = '0 8px 0 0';
-
-            label.append(
-                radio,
-                document.createTextNode(p[0] + '. ' + p[1])
+            const pilihan = document.querySelector(
+                'input[name="soal_' + item.id + '"]:checked'
             );
 
-            kartu.appendChild(label);
+            if(!pilihan){
+                hasil.textContent = 'Semua soal wajib dijawab.';
+                return;
+            }
 
-        });
+            jawaban[item.id] = pilihan.value;
+        }
 
-        tempat.appendChild(kartu);
+        const {data,error} = await supabaseClient.rpc(
+            'kirim_jawaban_kuis',
+            {
+                p_kuis_id: 1,
+                p_jawaban: jawaban
+            }
+        );
 
-    });
+        if(error) throw error;
 
-    const catatan = document.createElement('p');
-    catatan.textContent = 'Jumlah soal: ' + data.length;
+        hasil.textContent =
+            'Kuis berhasil dikirim! Nilai Anda: ' + data;
 
-    tempat.appendChild(catatan);
+        berhasil = true;
+        tombol.style.display = 'none';
 
-    tombolKirim.style.display = 'block';
+    } catch(error){
 
-} // PENUTUP FUNCTION muatKuis
+        hasil.textContent = 'Gagal mengirim jawaban: ' + error.message;
 
+    } finally {
 
+        if(!berhasil){
+            tombol.disabled = false;
+        }
+    }
+}
+
+// HUBUNGKAN TOMBOL KIRIM JAWABAN
+document.getElementById('tombolKirimKuis')
+    .addEventListener('click', kirimJawabanKuis);
+    
 // MEMUAT PENGUMUMAN
 
     
