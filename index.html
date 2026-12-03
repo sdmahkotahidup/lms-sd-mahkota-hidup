@@ -1371,9 +1371,61 @@ grid-template-columns: 1fr;
 
 <!-- HALAMAN KELOLA LMS -->
 <section id="kelola" class="detail">
-    <h2>⚙️ Kelola LMS</h2>
-    <button type="button" onclick="tutup()">← Kembali ke Dashboard</button>
-    <p>Halaman pengelolaan LMS.</p>
+
+    <h2>⚙️ Pengelolaan LMS</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <p>Tambah akun guru dan siswa.</p>
+
+    <form id="formBuatAkun">
+
+        <label>Nama Lengkap</label>
+        <input type="text" id="namaAkun"
+            placeholder="Masukkan nama lengkap" required>
+
+        <label>Username</label>
+        <input type="text" id="usernameAkun"
+            placeholder="Masukkan username" required>
+
+        <label>Email</label>
+        <input type="email" id="emailAkun"
+            placeholder="Masukkan email akun" required>
+
+        <label>Kata Sandi</label>
+        <input type="password" id="passwordAkun"
+            placeholder="Minimal 8 karakter"
+            minlength="8" required>
+
+        <label>Jenis Akun</label>
+        <select id="roleAkun" required>
+            <option value="">Pilih jenis akun</option>
+            <option value="guru">Guru</option>
+            <option value="siswa">Siswa</option>
+        </select>
+
+        <button type="submit" id="tombolBuatAkun">
+            Buat Akun
+        </button>
+
+    </form>
+
+    <p id="pesanBuatAkun"></p>
+
+    <hr>
+
+    <h3>📋 Pendaftaran Siswa Baru</h3>
+
+    <button type="button" onclick="muatPendaftar()">
+        Tampilkan Pendaftar
+    </button>
+
+    <div id="daftarPendaftar">
+        Belum ada data yang ditampilkan.
+    </div>
+
 </section>
 
 <!-- HALAMAN PROFIL -->
