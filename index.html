@@ -1528,8 +1528,18 @@ async function tampilkanDashboard(user){
             ' | Role: ' + data.role;
     }
 
-    document.getElementById('namaRole').textContent =
-        data.nama + ' (' + data.role + ')';
+const namaRole = document.getElementById('namaRole');
+if(namaRole){
+    namaRole.textContent = data.nama + ' (' + data.role + ')';
+}
+
+const identitasProfil = document.getElementById('identitasProfil');
+if(identitasProfil){
+    identitasProfil.innerHTML =
+        'Nama: ' + data.nama +
+        '<br>Username: ' + data.username +
+        '<br>Role: ' + data.role;
+}
 
     // MEMBUAT MENU SESUAI ROLE
     buatMenu(data.role);
