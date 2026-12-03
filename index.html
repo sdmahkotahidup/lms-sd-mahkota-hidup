@@ -1848,27 +1848,64 @@ async function muatKuis(){
                 ['D',item.pilihan_d]
             ];
 
-            pilihan.forEach(function(p){
+pilihan.forEach(function(p){
 
-                const label = document.createElement('label');
-                label.style.display = 'block';
+    const label = document.createElement('label');
+    label.style.display = 'flex';
+    label.style.alignItems = 'center';
+    label.style.gap = '10px';
+    label.style.padding = '8px';
+    label.style.margin = '6px 0';
+    label.style.cursor = 'pointer';
 
-                const radio = document.createElement('input');
-                radio.type = 'radio';
-                radio.name = 'soal_' + item.id;
-                radio.value = p[0];
+    const tanda = document.createElement('span');
+    tanda.textContent = p[0];
+    tanda.style.display = 'inline-flex';
+    tanda.style.alignItems = 'center';
+    tanda.style.justifyContent = 'center';
+    tanda.style.width = '30px';
+    tanda.style.height = '30px';
+    tanda.style.border = '1px solid #123b68';
+    tanda.style.borderRadius = '6px';
+    tanda.style.fontWeight = 'bold';
 
-                if(penggunaAktif && penggunaAktif.role === 'siswa'){
-                    label.appendChild(radio);
-                }
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'soal_' + item.id;
+    radio.value = p[0];
+    radio.style.display = 'none';
 
-                label.appendChild(
-                    document.createTextNode(' ' + p[0] + '. ' + p[1])
-                );
+    const teks = document.createElement('span');
+    teks.textContent = p[1];
 
-                kartu.appendChild(label);
-            });
+    radio.addEventListener('change', function(){
 
+        kartu.querySelectorAll('label').forEach(function(labelLain){
+            const inputLain = labelLain.querySelector('input');
+            const tandaLain = labelLain.querySelector('span');
+
+            tandaLain.textContent = inputLain.checked
+                ? '✓'
+                : inputLain.value;
+
+            tandaLain.style.background = inputLain.checked
+                ? '#123b68'
+                : 'white';
+
+            tandaLain.style.color = inputLain.checked
+                ? 'white'
+                : '#123b68';
+        });
+
+    });
+
+    label.appendChild(tanda);
+    label.appendChild(radio);
+    label.appendChild(teks);
+
+    kartu.appendChild(label);
+});
+            
             tempat.appendChild(kartu);
         });
 
