@@ -989,6 +989,73 @@ grid-template-columns: 1fr;
     }
 }
 
+/* ===== GALERI SEKOLAH SLIDER ===== */
+.mh-galeri {
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(18,59,104,0.08);
+}
+
+.mh-galeri-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 3px 18px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mh-galeri-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    overflow: hidden;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 15px;
+}
+
+.mh-galeri-foto {
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5effb;
+    color: #31577e;
+    font-size: 17px;
+    text-align: center;
+}
+
+.mh-galeri-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mh-galeri-keterangan {
+    padding: 14px;
+}
+
+.mh-galeri-keterangan h3 {
+    margin: 0 0 7px;
+    color: #123b68;
+    font-size: 17px;
+}
+
+.mh-galeri-keterangan p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media(max-width:600px) {
+    .mh-galeri-card {
+        flex-basis: 245px;
+    }
+}
+
    
 </style>
 </head>
@@ -1297,6 +1364,70 @@ grid-template-columns: 1fr;
         Memuat daftar tugas... 
     </div> 
     </section>
+
+        
+<!-- HALAMAN GALERI SEKOLAH -->
+<section id="galeriSekolah" class="detail">
+
+    <h2>📸 Galeri Sekolah SD Mahkota Hidup</h2>
+
+    <button type="button" onclick="tutup()">
+        ← Kembali ke Dashboard
+    </button>
+
+    <p>
+        Dokumentasi kegiatan, kreativitas, dan prestasi
+        keluarga besar SD Mahkota Hidup.
+    </p>
+
+    <div class="mh-galeri">
+        <div class="mh-galeri-track" id="daftarGaleri">
+
+            <div class="mh-galeri-card">
+                <div class="mh-galeri-foto">Foto 1 belum diunggah</div>
+                <div class="mh-galeri-keterangan">
+                    <h3>Upacara Bendera</h3>
+                    <p>Dokumentasi kegiatan upacara sekolah.</p>
+                </div>
+            </div>
+
+            <div class="mh-galeri-card">
+                <div class="mh-galeri-foto">Foto 2 belum diunggah</div>
+                <div class="mh-galeri-keterangan">
+                    <h3>Kegiatan Pembelajaran</h3>
+                    <p>Semangat belajar siswa di kelas.</p>
+                </div>
+            </div>
+
+            <div class="mh-galeri-card">
+                <div class="mh-galeri-foto">Foto 3 belum diunggah</div>
+                <div class="mh-galeri-keterangan">
+                    <h3>Kegiatan Olahraga</h3>
+                    <p>Membangun kesehatan dan kebersamaan.</p>
+                </div>
+            </div>
+
+            <div class="mh-galeri-card">
+                <div class="mh-galeri-foto">Foto 4 belum diunggah</div>
+                <div class="mh-galeri-keterangan">
+                    <h3>Seni dan Kreativitas</h3>
+                    <p>Mengembangkan bakat peserta didik.</p>
+                </div>
+            </div>
+
+            <div class="mh-galeri-card">
+                <div class="mh-galeri-foto">Foto 5 belum diunggah</div>
+                <div class="mh-galeri-keterangan">
+                    <h3>Gotong Royong</h3>
+                    <p>Menjaga kebersihan lingkungan sekolah.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
  <!-- HALAMAN MATERI -->
 <section id="materi" class="detail">
     <h2>📚 Materi Pembelajaran</h2>
